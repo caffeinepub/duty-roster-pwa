@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit[wght].woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* IndiGo-inspired deep indigo palette */
+    --background: 0.98 0.003 264;
+    --foreground: 0.15 0.04 264;
+    --card: 1 0 0;
+    --card-foreground: 0.15 0.04 264;
+    --popover: 1 0 0;
+    --popover-foreground: 0.15 0.04 264;
+
+    /* Deep indigo primary #312e81 ≈ oklch(0.33 0.15 277) */
+    --primary: 0.33 0.15 277;
+    --primary-foreground: 0.98 0 0;
+
+    /* Light indigo secondary */
+    --secondary: 0.92 0.04 264;
+    --secondary-foreground: 0.33 0.15 277;
+
+    /* Muted lavender */
+    --muted: 0.94 0.025 264;
+    --muted-foreground: 0.5 0.07 264;
+
+    /* Accent: vibrant indigo #6366f1 ≈ oklch(0.55 0.22 277) */
+    --accent: 0.55 0.22 277;
+    --accent-foreground: 1 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.035 264;
+    --input: 0.88 0.035 264;
+    --ring: 0.55 0.22 277;
+
+    /* Duty colors as CSS vars */
+    --duty-night-bg: 0.33 0.15 277;
+    --duty-night-fg: 0.98 0 0;
+    --duty-morning-bg: 0.87 0.09 264;
+    --duty-morning-fg: 0.25 0.12 277;
+    --duty-off-bg: 0.93 0.005 264;
+    --duty-off-fg: 0.45 0.02 264;
+    --duty-holiday-bg: 0.82 0.14 60;
+    --duty-holiday-fg: 0.25 0.1 50;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.33 0.15 277;
+    --sidebar-foreground: 0.98 0 0;
+    --sidebar-primary: 0.55 0.22 277;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.42 0.18 277;
+    --sidebar-accent-foreground: 0.98 0 0;
+    --sidebar-border: 0.42 0.12 277;
+    --sidebar-ring: 0.7 0.15 277;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", "Cabinet Grotesk", sans-serif;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: "Bricolage Grotesque", "Cabinet Grotesk", sans-serif;
+  }
+}
+
+@layer utilities {
+  .duty-night {
+    background-color: oklch(var(--duty-night-bg));
+    color: oklch(var(--duty-night-fg));
+  }
+  .duty-morning {
+    background-color: oklch(var(--duty-morning-bg));
+    color: oklch(var(--duty-morning-fg));
+  }
+  .duty-off {
+    background-color: oklch(var(--duty-off-bg));
+    color: oklch(var(--duty-off-fg));
+  }
+  .duty-holiday {
+    background-color: oklch(var(--duty-holiday-bg));
+    color: oklch(var(--duty-holiday-fg));
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .indigo-mesh {
+    background:
+      radial-gradient(ellipse at 20% 0%, oklch(0.55 0.22 277 / 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, oklch(0.33 0.15 277 / 0.1) 0%, transparent 50%),
+      oklch(var(--background));
+  }
+
+  .slide-enter {
+    animation: slideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide-exit {
+    animation: slideOut 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Touch swipe area */
+.swipe-container {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* Calendar grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(var(--muted));
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--accent) / 0.4);
+  border-radius: 2px;
+}
